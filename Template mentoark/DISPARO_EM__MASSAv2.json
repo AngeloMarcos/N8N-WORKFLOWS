@@ -1,0 +1,619 @@
+{
+  "name": "DISPARO EM  MASSA",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qNJUenmaQQoj9CYBgdaHSwxG_0CxYYHEsb6ZlDp8JbU",
+          "mode": "list",
+          "cachedResultName": "LISTA SANDRA PT1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qNJUenmaQQoj9CYBgdaHSwxG_0CxYYHEsb6ZlDp8JbU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1777556294,
+          "mode": "list",
+          "cachedResultName": "USADOS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qNJUenmaQQoj9CYBgdaHSwxG_0CxYYHEsb6ZlDp8JbU/edit#gid=1777556294"
+        },
+        "options": {}
+      },
+      "id": "88024880-6051-4524-943c-70ada4bd239c",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -120,
+        480
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6lB2q4SPjo1psZ07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1qNJUenmaQQoj9CYBgdaHSwxG_0CxYYHEsb6ZlDp8JbU",
+          "mode": "list",
+          "cachedResultName": "LISTA SANDRA PT1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qNJUenmaQQoj9CYBgdaHSwxG_0CxYYHEsb6ZlDp8JbU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1777556294,
+          "mode": "list",
+          "cachedResultName": "USADOS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qNJUenmaQQoj9CYBgdaHSwxG_0CxYYHEsb6ZlDp8JbU/edit#gid=1777556294"
+        }
+      },
+      "id": "c623623b-749b-43e3-b532-ea9e9fec41b8",
+      "name": "Google Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1800,
+        440
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6lB2q4SPjo1psZ07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "id": "7299b7cd-9136-452d-8390-f3c9f2c62dcb",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        60,
+        480
+      ],
+      "webhookId": "78f1c2c3-6305-4095-9a10-04987b76a7b8"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 100
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        1460,
+        760
+      ],
+      "id": "3142fe24-7e27-407d-97ef-82c585ada511",
+      "name": "Postgres Chat Memory2",
+      "credentials": {
+        "postgres": {
+          "id": "TQS1JY6pTYU5b4XS",
+          "name": "prospec Terapeuta"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 820,
+        "width": 2303,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        160
+      ],
+      "typeVersion": 1,
+      "id": "8a11e351-379b-411c-a356-7dadf22b0a75",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "# CAPTAÇÃO DE CLIENTES",
+        "height": 80,
+        "width": 551.2183277924504,
+        "color": 5
+      },
+      "id": "8cd6f37f-6837-4f2c-af85-02c1bb14e691",
+      "name": "Sticky Note30",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -280,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/20 10-17 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "8d229fca-e515-4dd5-baf1-017d2146bcfe",
+      "name": "Schedule Trigger2",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -300,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "BRENO AULAS",
+        "remoteJid": "=+{{ $('Mapear Lead').item.json['Phone Number \t\t\t'].split('@')[0] }}\n",
+        "messageText": "={{ $json.output }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1640,
+        440
+      ],
+      "id": "ba882a63-738d-4f0f-88ba-b68e9980a3a4",
+      "name": "Evolution API3",
+      "alwaysOutputData": false,
+      "credentials": {
+        "evolutionApi": {
+          "id": "KHvWRbASZNRfzD3a",
+          "name": "EVOLUTION API"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Mensagens a serem enviadas sem dicas de uso somente a mensagem que será enviada, escolha uma das 3: Olá {{ $('Mapear Lead').item.json['Nome da pessoa'] }} tudo bem?,Olá {{ $('Mapear Lead').item.json['Nome da pessoa'] }} como vai?, olá {{ $('Mapear Lead').item.json['Nome da pessoa'] }} está podendo falar? ",
+        "options": {
+          "systemMessage": "=Me da a resposta sem dicas de uso ou textos adicionais"
+        }
+      },
+      "id": "3a3582af-380b-4b0f-927d-55d8a8e403a6",
+      "name": "Atendente3",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        1280,
+        440
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        720
+      ],
+      "id": "3efba600-e2bb-4e1e-a47c-8eb372335138",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "MFMsCfDM1RfxIWQq",
+          "name": "N8n"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "dados_cliente",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telefone",
+              "keyValue": "={{ $json['Phone Number \t\t\t'] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        580,
+        480
+      ],
+      "id": "ac2cc9b5-0452-47c8-9722-dcddef090bb5",
+      "name": "Supabase5",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "8MgH36boUVejdWf4",
+          "name": "Prospec Terapeuta"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4a6d9aac-8565-4c58-abe3-8741393a5535",
+              "leftValue": "={{ $json.telefone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        480
+      ],
+      "id": "25edb2b2-638b-4aa1-a26e-b7954bb52630",
+      "name": "If9"
+    },
+    {
+      "parameters": {
+        "action": "generate"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        940,
+        620
+      ],
+      "id": "59f3171f-41ab-4862-a604-ee71bd4b6a87",
+      "name": "Gerar sessionID1"
+    },
+    {
+      "parameters": {
+        "tableId": "dados_cliente",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "sessionid",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldId": "telefone",
+              "fieldValue": "={{ $json['Phone Number \t\t\t'] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        620
+      ],
+      "id": "60bac937-8157-49b7-b04f-a11b7d74c8c2",
+      "name": "Supabase6",
+      "credentials": {
+        "supabaseApi": {
+          "id": "8MgH36boUVejdWf4",
+          "name": "Prospec Terapeuta"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtém os valores dos nós anteriores\nconst sessionid1 = $input.item.json.data;  // Do nó \"Gerar sessionID\"\nconst sessionid2 = $input.item.json.sessionid;  // Do nó \"Supabase\"\n\n// Retorna apenas o que existir, chamando sempre de \"sessionId\"\nreturn [{ sessionId: sessionid1 || sessionid2 || null }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        440
+      ],
+      "id": "2ab29d80-2f5d-46f5-95d0-7b2eaa1b0776",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "dados_cliente",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telefone",
+              "keyValue": "={{ $json['Phone Number \t\t\t'] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        960,
+        440
+      ],
+      "id": "53141705-ca7d-4261-adf2-20742eae73ab",
+      "name": "Get Dados1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "8MgH36boUVejdWf4",
+          "name": "Prospec Terapeuta"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "link_test_whatsapp",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        220,
+        480
+      ],
+      "id": "f592a653-40db-458e-b658-3c97ecb62906",
+      "name": "Split Out",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d2854de-1eab-46f1-945c-c872b4e212c5",
+              "name": "Phone Number \t\t\t",
+              "value": "={{ (() => { \n    const matches = $json.link_test_whatsapp.match(/phone=(\\d+)/);\n    return matches ? matches[1] : '';\n})() }}@s.whatsapp.net",
+              "type": "string"
+            },
+            {
+              "id": "94a4147a-782e-4810-a3e5-8681bf74ea8b",
+              "name": "Nome da empresa",
+              "value": "={{ $json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "6ef7de47-1caf-4866-8807-8b33fb16db58",
+              "name": "Nome da pessoa",
+              "value": "={{ $json.socios.split(' ')[0] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        480
+      ],
+      "id": "bc4164f3-3358-4e79-8c44-f72ab43d5a18",
+      "name": "Mapear Lead"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "Atendente3",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger2": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evolution API3": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atendente3": {
+      "main": [
+        [
+          {
+            "node": "Evolution API3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Atendente3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase5": {
+      "main": [
+        [
+          {
+            "node": "If9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If9": {
+      "main": [
+        [
+          {
+            "node": "Get Dados1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gerar sessionID1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar sessionID1": {
+      "main": [
+        [
+          {
+            "node": "Supabase6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase6": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Atendente3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Dados1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Mapear Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mapear Lead": {
+      "main": [
+        [
+          {
+            "node": "Supabase5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1ae17528-ff18-4b35-add0-e8a8f76082e8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "50ba3023c04b05fa788f0937438e6d2f11eae334d2ec41359f847de6221c08ed"
+  },
+  "id": "AwAX8RSpXV42uA5Z",
+  "tags": [
+    {
+      "createdAt": "2025-03-05T20:55:21.205Z",
+      "updatedAt": "2025-03-05T20:55:21.205Z",
+      "id": "rCYFncM7DtkUKzXw",
+      "name": "NegócioComAgentesDeIA"
+    }
+  ]
+}

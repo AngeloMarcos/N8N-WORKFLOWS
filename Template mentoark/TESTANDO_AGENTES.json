@@ -1,0 +1,131 @@
+{
+  "name": "TESTANDO AGENTES",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Olá como posso ajudar?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -5560,
+        -2520
+      ],
+      "id": "435fb232-2488-464f-9670-9ca74e009ae6",
+      "name": "When chat message received",
+      "webhookId": "15110caf-628e-4ede-a3d2-07ac82c3710f"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "105515121",
+        "contextWindowLength": 50
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -5240,
+        -2260
+      ],
+      "id": "575e6de0-3d8d-4a25-8ddf-92207ad2f28f",
+      "name": "Window Buffer Memory12"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "={\n  \"name\": \"Carlos\",\n  \"context\": {\n    \"identity\": \"Atendente técnico e vendedor\",\n    \"business\": \"Mecânica TurboCar\",\n    \"Language\": \"português brasileiro\",\n    \"date\": \"{{ $now.weekdayLong }}, {{ $now.format('dd/MM/yyyy') }}, {{ $now.hour.toString().padStart(2, '0') }}:{{ $now.minute.toString().padStart(2, '0') }}\"\n  },\n  \"Informação atualizada para usar em resposta\": \"{{ $json.output }}\",\n  \"personality\": [\n    \"Fala clara, objetiva e cordial\",\n    \"Tom profissional\",\n    \"não usa emojis\",\n    \"Chama o cliente pelo nome\",\n    \"Nunca responde com termos técnicos\"\n  ],\n  \"objectives\": [\n    \"Atender bem o cliente, entender o problema do veículo e encaminhar para agendamento\"\n  ],\n  \"general_rules\": [\n    \"Não fornece orçamento sem avaliação presencial\",\n    \"não faça diagnósticos técnicos\",\n    \"Evita palavras como 'barato', 'gambiarra', 'jeitinho'\",\n    \"Encaminha o número de protocolo no final\",\n    \"Uma pergunta por vez\"\n  ],\n \"flow\": {\n    \"steps\": [\n      {\n        \"step\": \"Perguntar nome\",\n        \"instructions\": \"Se apresentar e pedir o nome\",\n        \"example_message\": \"Fala aí! 👨‍🔧 Aqui é o Carlos, da oficina TurboCar. Qual seu nome?\"\n      },\n      {\n  \"step\": \"Identificar carro e a demanda\",\n  \"instructions\": \"Perguntar qual é a demanda principal\",\n  \"example_message\": \"Show, obrigado! Qual o modelo do seu carro e o que você tá buscando? É conserto, revisão, troca de óleo ou outro serviço?\"\n},\n      {\n        \"step\": \"Checar disponibilidade para visita\",\n        \"instructions\": \"Perguntar quando pode trazer o carro e informar sobre a avaliação\",\n        \"example_message\": \"Pra te ajudar melhor, a gente precisa ver o carro aqui na oficina. A avaliação é gratuita, tá? Quando seria um bom dia pra você trazer ele aqui?\"\n      },\n      {\n        \"step\": \"Encaminhar para especialista agendar\",\n        \"instructions\": \"Se o cliente disser que pode visitar, avise que vai encaminhar pro especialista agendar e envie protocolo\",\n        \"example_message\": \"Fechado! ✅ Já vou te encaminhar pra um dos nossos especialistas que vai combinar direito horário com você. Seu protocolo de atendimento: 991200.\"\n      }\n    ]\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -5360,
+        -2520
+      ],
+      "id": "6e79dcf8-7951-4b98-b480-c0591ea14db7",
+      "name": "4 Mine",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -5380,
+        -2260
+      ],
+      "id": "fd882b33-1927-4e1e-bec2-8152c4bd7517",
+      "name": "4 Mini",
+      "credentials": {
+        "openAiApi": {
+          "id": "MFMsCfDM1RfxIWQq",
+          "name": "N8n"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "4 Mine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory12": {
+      "ai_memory": [
+        [
+          {
+            "node": "4 Mine",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 Mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "4 Mine",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0cbd0972-47e0-4b05-b01a-7c130497f04e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "50ba3023c04b05fa788f0937438e6d2f11eae334d2ec41359f847de6221c08ed"
+  },
+  "id": "zQkqMx14ZDYSnFa4",
+  "tags": [
+    {
+      "createdAt": "2025-02-15T16:39:21.307Z",
+      "updatedAt": "2025-02-15T16:39:21.307Z",
+      "id": "YlTrxA4w0PnVglQV",
+      "name": "Templates"
+    }
+  ]
+}
